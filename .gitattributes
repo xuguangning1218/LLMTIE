@@ -1,0 +1,3 @@
+*.sh text eol=lf
+data/rag/aligned_rag_inputs.csv -text
+data/splits/cyclone_seed42.json -text

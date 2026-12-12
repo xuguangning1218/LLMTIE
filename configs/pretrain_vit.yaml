@@ -1,0 +1,21 @@
+seed: 42
+init_dir: checkpoints/vit_init
+output_dir: outputs/pretrain_vit
+
+data:
+  observations: data/rag/aligned_rag_inputs.csv
+  split_manifest: data/splits/cyclone_seed42.json
+  gridsat: data/GridSat_B1_new_TIGGE_npy
+  tigge: data/tigge_typhoon_npy
+  gridsat_min_max: pretrain_vit/normalization/gridsat.img.min.max.npy
+  tigge_min_max: pretrain_vit/normalization/tigge.min.max.npy
+
+# The reference recipe uses FP32 for the joint training and internal CLS fit.
+training:
+  batch_size: 128
+  eval_batch_size: 256
+  epochs: 200
+  cls_warmup_epochs: 5
+  patience: 10
+  learning_rate: 0.0001
+  workers: 4

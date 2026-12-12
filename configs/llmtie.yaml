@@ -1,0 +1,74 @@
+seed: 42
+
+# Relative paths are resolved from the repository root.
+checkpoints:
+  base_model: checkpoints/minicpm5-1b
+  pretrain_vit: checkpoints/pretrain_vit
+  published:
+    42:
+      path: checkpoints/llmtie/seed42/best_checkpoint.pt
+      sha256: "1e01e93571f93f364c94b7b8b2f31aba2aac6effa9137e5f2c08666ee5c9d2e3"
+    43:
+      path: checkpoints/llmtie/seed43/best_checkpoint.pt
+      sha256: "358aa1ceb96b8866d41c7ff48abfd4032cff8590abfbaafb068079ade145862a"
+    44:
+      path: checkpoints/llmtie/seed44/best_checkpoint.pt
+      sha256: "e023170c151fbe2c1b554c2af7cf6e033dbc3a86172623c3ce4d29fa06c0fccf"
+
+data:
+  observations: data/rag/aligned_rag_inputs.csv
+  rag_bank: data/rag/TCD_records_revision.pt
+  split_manifest: data/splits/cyclone_seed42.json
+  gridsat: data/GridSat_B1_new_TIGGE_npy
+  tigge: data/tigge_typhoon_npy
+
+output_dir: outputs
+
+model:
+  modalities: [textual, gridsat, tigge]
+  language_lora_rank: 16
+  vision_lora: true
+  quantization_bit: 4
+
+input:
+  use_role_setting: true
+  include_current_pressure: true
+  current_description_copies: 1
+  prompt_padding_id: 0
+  single_output_instruction: true
+  include_historical_discussion: true
+
+training:
+  batch_size: 64
+  epochs: 200
+  patience: 10
+  learning_rate: 0.0001
+  warmup_ratio: 0.1
+  vision_lr_scale: 1.0
+
+evaluation:
+  batch_size: 64
+  mixed_precision: fp16
+  grouping: per_group
+
+# Each variant overrides only the listed model settings.
+variants:
+  full: {}
+  textual:
+    modalities: [textual]
+  gridsat:
+    modalities: [gridsat]
+  tigge:
+    modalities: [tigge]
+  gridsat_tigge:
+    modalities: [gridsat, tigge]
+  textual_tigge:
+    modalities: [textual, tigge]
+  textual_gridsat:
+    modalities: [textual, gridsat]
+  lora_r8:
+    language_lora_rank: 8
+  lora_r64:
+    language_lora_rank: 64
+  fix_vit:
+    vision_lora: false

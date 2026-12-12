@@ -1,0 +1,8 @@
+__pycache__/
+*.py[cod]
+*.zip
+/checkpoints/
+/data/GridSat_B1_new_TIGGE_npy/
+/data/tigge_typhoon_npy/
+/data/.cache/
+/outputs/
