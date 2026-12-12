@@ -1,6 +1,6 @@
 <div align="center">
 
-# 🌪️ llmtie · Retrieval-Augmented LLM for Multimodal Tropical Cyclone Intensity Estimation
+# 🌪️ LLMTIE · Retrieval-Augmented LLM for Multimodal Tropical Cyclone Intensity Estimation
 
 **Text · GridSat satellite imagery · TIGGE meteorological fields**
 
